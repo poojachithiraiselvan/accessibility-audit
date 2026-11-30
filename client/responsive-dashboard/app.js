@@ -109,14 +109,16 @@ function displayProducts(products) {
 
 function filterAndDisplayProducts() {
     const searchText =
-        document.getElementById("searchInput").value.toLowerCase();
+        document.getElementById("searchInput").value.trim().toLowerCase();
 
     const sortValue =
         document.getElementById("sortSelect").value;
 
     let filteredProducts = allProducts.filter(product => {
+
         const matchesSearch =
-            product.title.toLowerCase().includes(searchText);
+            product.title.toLowerCase().includes(searchText) ||
+            product.category.toLowerCase().includes(searchText);
 
         const matchesCategory =
             selectedCategory === "all" ||
@@ -136,8 +138,12 @@ function filterAndDisplayProducts() {
     displayProducts(filteredProducts);
 }
 
+// SEARCH EVENT
+
 document.getElementById("searchInput")
     .addEventListener("input", filterAndDisplayProducts);
+
+// SORT EVENT
 
 document.getElementById("sortSelect")
     .addEventListener("change", filterAndDisplayProducts);
