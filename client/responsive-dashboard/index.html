@@ -51,7 +51,24 @@
             <p>Stay updated with the latest dashboard activities.</p>
         </section>
 
-    </main>
+    <section class="products">
+    <h2>Product Dashboard</h2>
+
+    <input type="text" id="searchInput" placeholder="Search products...">
+
+    <select id="sortSelect">
+        <option value="default">Sort Products</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+    </select>
+
+    <div id="categoryTabs"></div>
+
+    <div id="errorBanner"></div>
+
+    <div id="productList"></div>
+</section>
+</main>
 
     <footer class="footer">
         <p>© 2026 Responsive Admin Dashboard</p>
@@ -64,6 +81,9 @@
             document.body.classList.toggle("dark-theme");
         });
     </script>
+
+    <script src="api.js"></script>
+    <script src="app.js"></script>
 
 </body>
 </html>
