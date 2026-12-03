@@ -4,80 +4,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Responsive admin dashboard demo">
-    <title>Responsive Admin Dashboard</title>
+    <meta name="description" content="E-Commerce Admin Dashboard">
+    <title>E-Commerce Dashboard</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="header">
-        <h1>Responsive Admin Dashboard</h1>
+        <h1>E-Commerce Dashboard</h1>
         <button class="theme-toggle" id="themeToggle">Toggle Theme</button>
     </header>
 
     <main class="dashboard">
 
+        <section class="auth-section">
+            <div id="authForms">
+                <input type="text" id="userName" placeholder="Name">
+                <input type="email" id="userEmail" placeholder="Email">
+                <input type="password" id="userPassword" placeholder="Password">
+                <button id="signupBtn">Sign Up</button>
+                <button id="loginBtn">Login</button>
+            </div>
+
+            <div id="userInfo" hidden>
+                <span id="welcomeUser"></span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </section>
+
         <section class="welcome">
             <h2>Dashboard Overview</h2>
-            <p>Monitor your dashboard activities and performance.</p>
+            <p>Monitor your store activities and performance.</p>
         </section>
 
         <section class="stats">
-
             <article class="card">
-                <h3>Total Users</h3>
-                <p>120</p>
+                <h3>Total Products</h3>
+                <p id="totalProducts">0</p>
             </article>
 
             <article class="card">
-                <h3>Active Projects</h3>
-                <p>08</p>
+                <h3>Cart Items</h3>
+                <p id="totalCartItems">0</p>
             </article>
 
             <article class="card">
-                <h3>Pending Tasks</h3>
-                <p>04</p>
+                <h3>Custom Products</h3>
+                <p id="totalCustomProducts">0</p>
             </article>
 
             <article class="card">
-                <h3>Reports</h3>
-                <p>15</p>
+                <h3>Orders</h3>
+                <p>0</p>
             </article>
-
         </section>
 
-        <section class="activity">
-            <h2>Recent Activity</h2>
-            <p>Stay updated with the latest dashboard activities.</p>
+        <section class="products">
+            <h2>Product Dashboard</h2>
+
+            <div class="product-controls">
+                <input type="text" id="searchInput" placeholder="Search products...">
+
+                <select id="sortSelect">
+                    <option value="default">Sort Products</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div id="categoryTabs"></div>
+            <div id="errorBanner"></div>
+
+            <div class="admin-products">
+                <h3>Manage Products</h3>
+
+                <div class="product-form">
+                    <input type="text" id="newProductTitle" placeholder="Product Name">
+
+                    <input type="number" id="newProductPrice"
+                        placeholder="Product Price" min="0.01" step="0.01">
+
+                    <input type="url" id="newProductImage"
+                        placeholder="Product Image URL">
+
+                    <button id="addProductBtn">Add Product</button>
+                </div>
+
+                <p id="productMessage"></p>
+            </div>
+
+            <div id="productList"></div>
         </section>
 
-    <section class="products">
-    <h2>Product Dashboard</h2>
+        <section class="cart-section">
+            <h2>Shopping Cart (<span id="cartCount">0</span>)</h2>
 
-    <input type="text" id="searchInput" placeholder="Search products...">
+            <div id="cartItems">
+                <p>Your cart is empty.</p>
+            </div>
 
-    <select id="sortSelect">
-        <option value="default">Sort Products</option>
-        <option value="low">Price: Low to High</option>
-        <option value="high">Price: High to Low</option>
-    </select>
+            <div class="cart-summary">
+                <h3>Total: $<span id="cartTotal">0.00</span></h3>
+            </div>
+        </section>
 
-    <div id="categoryTabs"></div>
-
-    <div id="errorBanner"></div>
-
-    <div id="productList"></div>
-</section>
-</main>
+    </main>
 
     <footer class="footer">
-        <p>© 2026 Responsive Admin Dashboard</p>
+        <p>© 2026 E-Commerce Dashboard</p>
     </footer>
 
     <script>
-        const toggle = document.getElementById("themeToggle");
-
-        toggle.addEventListener("click", () => {
+        document.getElementById("themeToggle").addEventListener("click", () => {
             document.body.classList.toggle("dark-theme");
         });
     </script>
